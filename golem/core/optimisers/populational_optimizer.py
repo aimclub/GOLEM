@@ -57,9 +57,9 @@ class PopulationalOptimizer(GraphOptimizer):
                                                graph_cleanup_fn=_try_unfit_graph,
                                                delegate_evaluator=graph_generation_params.remote_evaluator)
 
-        # early_stopping_iterations and early_stopping_timeout may be None, so use some obvious max number
         max_stagnation_length = requirements.early_stopping_iterations or requirements.num_of_generations
-        max_stagnation_time = requirements.early_stopping_timeout or self.timer.timeout
+        # Keep zero disabled too. The overall timedelta is checked by the timer separately.
+        max_stagnation_time = requirements.early_stopping_timeout or None
         self.stop_optimization = \
             GroupedCondition(results_as_message=True).add_condition(
                 lambda: self.timer.is_time_limit_reached(self.current_generation_num - 1),
