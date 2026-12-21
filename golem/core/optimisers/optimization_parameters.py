@@ -25,9 +25,8 @@ class OptimizationParameters:
 
     :param early_stopping_timeout: for early stopping.
 
-        Optional duration (in minutes) of stagnating
-        optimization for early stopping. If both early_stopping options are None,
-        then do not use early stopping.
+        Optional duration (in minutes) of stagnating optimization for early stopping.
+        Set to None to disable this condition without disabling the overall timeout.
 
     Infrastructure options (logging, performance)
 
